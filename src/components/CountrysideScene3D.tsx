@@ -470,9 +470,10 @@ function AnimalFigure({
 
       {/* Subtle floating diegetic label on hover */}
       <Html
-        position={[0, height + 0.28, 0]}
+        position={[0, height + 0.24, 0]}
         center
         distanceFactor={9.5}
+        zIndexRange={[10, 0]}
         style={{ pointerEvents: "none" }}
       >
         <div
