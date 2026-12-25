@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import type { DatabaseSync } from "node:sqlite";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ANIMALS, BRAND, isValidAnimalSlug, type AnimalSlug } from "./constants";
 import type { SourceLink } from "./feed-seed-data";
@@ -241,7 +242,11 @@ function getSqlite(): DatabaseSync {
     fs.mkdirSync(dataDir, { recursive: true });
   }
   const dbPath = path.join(dataDir, "lalita.db");
-  const db = new DatabaseSync(dbPath);
+  const req = createRequire(import.meta.url);
+  const { DatabaseSync: SqliteDatabaseSync } = req("node:sqlite") as {
+    DatabaseSync: new (filePath: string) => DatabaseSync;
+  };
+  const db = new SqliteDatabaseSync(dbPath);
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA foreign_keys = ON;");
 
