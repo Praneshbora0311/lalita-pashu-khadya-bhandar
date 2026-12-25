@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest-950: #0c1d13;
+  --color-forest-900: #132a1c;
+  --color-forest-800: #1b3a27;
+  --color-forest-700: #254f34;
+  --color-meadow-600: #356c3c;
+  --color-meadow-500: #4c8647;
+  --color-meadow-400: #6fa059;
+  --color-meadow-200: #cfe0c4;
+  --color-meadow-100: #e7efe1;
+
+  --color-ivory-50: #fcfaf5;
+  --color-ivory-100: #f7f4ec;
+  --color-ivory-200: #eee8da;
+  --color-ivory-300: #ded4bf;
+
+  --color-earth-900: #3a2415;
+  --color-earth-700: #5c3c24;
+  --color-earth-500: #8a603e;
+  --color-earth-300: #c39d7b;
+
+  --color-crimson-700: #82201b;
+  --color-crimson-600: #9e2b25;
+  --color-crimson-500: #b83730;
+  --color-crimson-100: #f8e4e2;
+
+  --color-ink: #18201a;
+  --color-muted: #525f55;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f4ec;
+    color: #18201a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f7f4ec;
+    color: #18201a;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9e2b25;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-marathi {
+  font-family: var(--font-devanagari);
+}
+
+/* Soft subtle paper-grain feel for editorial ivory sections */
+.surface-ivory {
+  background-color: #f7f4ec;
+  background-image: radial-gradient(rgba(27, 58, 39, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.surface-forest {
+  background-color: #132a1c;
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(76, 134, 71, 0.18), transparent 46%),
+    radial-gradient(circle at 10% 90%, rgba(158, 43, 37, 0.12), transparent 40%);
+}
+
+/* Subtle organic ambient float for mobile / fallback meadow animals */
+@keyframes meadow-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scaleY(1.012);
+  }
+}
+
+@keyframes meadow-drift-left {
+  0% {
+    transform: translateX(-8%);
+  }
+  100% {
+    transform: translateX(108%);
+  }
+}
+
+@keyframes meadow-bird-fly {
+  0% {
+    transform: translate3d(-12vw, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(48vw, -22px, 0) scale(1);
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(112vw, -44px, 0) scale(0.72);
+    opacity: 0;
+  }
+}
+
+.animate-meadow-breathe {
+  animation: meadow-breathe 5.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-meadow-bird {
+  animation: meadow-bird-fly 26s linear infinite;
+}
+
+/* Hide scrollbars cleanly inside horizontal animal strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
